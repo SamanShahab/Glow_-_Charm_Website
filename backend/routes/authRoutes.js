@@ -12,7 +12,7 @@ const router = express.Router();
 router.post('/register', register);
 router.post('/login', login);
 router.post('/google', googleAuth);
-router.get('/:id', getUser);
 router.get('/', getAllUsers);
+router.get('/:id', getUser);
 
 export default router;
