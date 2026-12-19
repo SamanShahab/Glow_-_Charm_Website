@@ -20,7 +20,7 @@ const productSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      enum: ['skincare', 'makeup', 'haircare', 'fragrances', 'other'],
+      enum: ['skincare', 'makeup', 'haircare', 'fragrances', 'lipgloss', 'tints', 'other'],
       required: [true, 'Please select a category'],
     },
     image: {
