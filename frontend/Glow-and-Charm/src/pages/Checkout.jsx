@@ -132,7 +132,7 @@ export default function Checkout() {
               <textarea name="orderNote" value={formData.orderNote} onChange={handleChange} rows="3" placeholder="Add a gift note or delivery preference." />
             </label>
             <button type="submit" className="submit-order-btn" disabled={loading}>
-              {loading ? 'Placing order...' : `Place Order - ₹${orderTotal.toFixed(2)}`}
+              {loading ? 'Placing order...' : `Place Order - Rs. ${orderTotal.toFixed(2)}`}
             </button>
           </form>
         </section>
@@ -146,25 +146,25 @@ export default function Checkout() {
             {cart.map((item) => (
               <div key={item._id} className="summary-item">
                 <span>{item.name} x {item.quantity}</span>
-                <strong>₹{(item.price * item.quantity).toFixed(2)}</strong>
+                <strong>Rs. {(item.price * item.quantity).toFixed(2)}</strong>
               </div>
             ))}
           </div>
           <div className="summary-row">
             <span>Subtotal</span>
-            <span>₹{cartTotal.toFixed(2)}</span>
+            <span>Rs. {cartTotal.toFixed(2)}</span>
           </div>
           <div className="summary-row">
             <span>Shipping</span>
-            <span>{shipping === 0 ? 'Free' : `₹${shipping.toFixed(2)}`}</span>
+            <span>{shipping === 0 ? 'Free' : `Rs. ${shipping.toFixed(2)}`}</span>
           </div>
           <div className="summary-row">
             <span>Estimated Tax</span>
-            <span>₹{taxes.toFixed(2)}</span>
+            <span>Rs. {taxes.toFixed(2)}</span>
           </div>
           <div className="summary-row total">
             <span>Total</span>
-            <span>₹{orderTotal.toFixed(2)}</span>
+            <span>Rs. {orderTotal.toFixed(2)}</span>
           </div>
           <div className="payment-info">
             <h4>Payment methods accepted</h4>

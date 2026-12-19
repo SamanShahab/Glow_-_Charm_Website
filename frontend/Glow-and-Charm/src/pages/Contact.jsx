@@ -1,9 +1,108 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { toast } from 'react-toastify';
-import { FiMail, FiPhone, FiInstagram, FiMapPin, FiCheckCircle, FiFacebook, FiTwitter, FiMessageCircle } from 'react-icons/fi';
+import { FiMail, FiPhone, FiInstagram, FiMapPin, FiCheckCircle, FiFacebook, FiTwitter, FiMessageCircle, FiChevronDown, FiStar } from 'react-icons/fi';
 import './Contact.css';
 import ContactHeroSlider from '../components/sliders/ContactHeroSlider';
 import { orderAPI } from '../utils/api';
+
+const faqs = [
+  { q: 'How do I place an order?',          a: 'Browse our products and place orders through WhatsApp or Instagram DM. We also accept contact inquiries for custom orders.' },
+  { q: 'What are the shipping charges?',     a: 'Shipping is free for orders above a certain amount. For smaller orders, nominal charges apply based on your location.' },
+  { q: 'How long does delivery take?',       a: 'Deliveries typically take 3-5 business days after order confirmation. We will keep you updated on the status.' },
+  { q: 'Can I return or exchange products?', a: 'Yes! We offer returns and exchanges within 7 days of delivery. Products must be in original condition with packaging.' },
+  { q: 'Do you offer bulk orders?',          a: 'Absolutely! For bulk orders and corporate gifting, please contact us directly for special pricing.' },
+  { q: 'Are your products eco-friendly?',    a: 'We are committed to sustainability. Many of our products feature eco-friendly packaging and sustainable sourcing.' },
+];
+
+const testimonials = [
+  { initials: 'AK', name: 'Ayesha Khan',    location: 'Karachi',    text: 'Absolutely love the mini skincare set! The packaging is so aesthetic and the products actually work. Will definitely order again!',          stars: 5 },
+  { initials: 'SR', name: 'Sara Raza',      location: 'Lahore',     text: 'Got the lip gloss collection as a gift and I am obsessed. The colors are so pretty and long-lasting. Glow & Charm never disappoints!',      stars: 5 },
+  { initials: 'MF', name: 'Maha Farooq',   location: 'Islamabad',  text: 'Fast delivery and beautiful packaging. The fragrance I ordered smells divine. Highly recommend to every beauty lover out there!',           stars: 5 },
+  { initials: 'ZN', name: 'Zara Noor',     location: 'Rawalpindi', text: 'The quality is premium and prices are so reasonable. I love how cute and mini everything is. My whole skincare routine is now from MAHIS!',  stars: 5 },
+];
+
+function FaqTestimonialSection() {
+  const [openIdx, setOpenIdx] = useState(null);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const items = sectionRef.current?.querySelectorAll('.tst-card');
+    if (!items) return;
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const i = entry.target.dataset.i;
+          setTimeout(() => entry.target.classList.add('ct-visible'), i * 100);
+          obs.unobserve(entry.target);
+        }
+      }),
+      { threshold: 0.12 }
+    );
+    items.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div className="ct-wrapper" ref={sectionRef}>
+
+      {/* FAQ Accordion */}
+      <section className="faq-acc-section">
+        <div className="ct-header">
+          <span className="ct-eyebrow">Got Questions?</span>
+          <h2 className="ct-title">Frequently Asked Questions</h2>
+          <div className="ct-divider" />
+        </div>
+        <div className="faq-acc-list">
+          {faqs.map((faq, i) => (
+            <div
+              key={i}
+              className={`faq-acc-item${openIdx === i ? ' faq-acc-open' : ''}`}
+            >
+              <button
+                className="faq-acc-q"
+                onClick={() => setOpenIdx(openIdx === i ? null : i)}
+              >
+                <span>{faq.q}</span>
+                <FiChevronDown className="faq-acc-chevron" />
+              </button>
+              <div className="faq-acc-body">
+                <p>{faq.a}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="tst-section">
+        <div className="ct-header">
+          <span className="ct-eyebrow">Happy Customers</span>
+          <h2 className="ct-title">What Our Customers Say</h2>
+          <div className="ct-divider" />
+        </div>
+        <div className="tst-grid">
+          {testimonials.map((t, i) => (
+            <div className="tst-card" key={t.name} data-i={i + faqs.length}>
+              <div className="tst-stars">
+                {Array.from({ length: t.stars }).map((_, si) => (
+                  <FiStar key={si} className="tst-star" />
+                ))}
+              </div>
+              <p className="tst-text">&ldquo;{t.text}&rdquo;</p>
+              <div className="tst-top">
+                <div className="tst-avatar">{t.initials}</div>
+                <div>
+                  <p className="tst-name">{t.name}</p>
+                  <span className="tst-role">{t.location}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -56,53 +155,64 @@ export default function Contact() {
 
       <div className="contact-container">
         {/* Contact Info */}
-        <div className="contact-info-section slide-in-left">
-          <h2>Contact Information</h2>
-          
-          <div className="contact-card">
-            <FiMail className="contact-icon" />
-            <h3>Email</h3>
-            <p>hello@glowandcharm.com</p>
-            <p className="subtitle">We'll respond within 24 hours</p>
+        <div className="contact-info-section">
+          <span className="ci-eyebrow">Get In Touch</span>
+          <h2 className="ci-title">Contact Information</h2>
+          <div className="ci-divider" />
+          <p className="ci-subtitle">We'd love to hear from you. Reach out through any of the channels below.</p>
+
+          <div className="ci-cards">
+            <div className="ci-card">
+              <div className="ci-icon-wrap"><FiMail /></div>
+              <div>
+                <h4>Email Us</h4>
+                <p>hello@glowandcharm.com</p>
+                <span>We'll respond within 24 hours</span>
+              </div>
+            </div>
+            <div className="ci-card">
+              <div className="ci-icon-wrap"><FiPhone /></div>
+              <div>
+                <h4>WhatsApp</h4>
+                <p>+1 (555) 123-4567</p>
+                <span>Chat with us instantly</span>
+              </div>
+            </div>
+            <div className="ci-card">
+              <div className="ci-icon-wrap"><FiInstagram /></div>
+              <div>
+                <h4>Instagram</h4>
+                <p>@glowandcharm_mahis</p>
+                <span>Follow us for updates &amp; offers</span>
+              </div>
+            </div>
+            <div className="ci-card">
+              <div className="ci-icon-wrap"><FiMapPin /></div>
+              <div>
+                <h4>Location</h4>
+                <p>Beauty City, Country</p>
+                <span>Visit us or order online</span>
+              </div>
+            </div>
           </div>
 
-          <div className="contact-card">
-            <FiPhone className="contact-icon" />
-            <h3>WhatsApp</h3>
-            <p>+1 (555) 123-4567</p>
-            <p className="subtitle">Chat with us instantly</p>
-          </div>
-
-          <div className="contact-card">
-            <FiInstagram className="contact-icon" />
-            <h3>Instagram</h3>
-            <p>@glowandcharm_mahis</p>
-            <p className="subtitle">Follow us for updates & special offers</p>
-          </div>
-
-          <div className="contact-card">
-            <FiMapPin className="contact-icon" />
-            <h3>Location</h3>
-            <p>Beauty City, Country</p>
-            <p className="subtitle">Visit us or place an order online</p>
-          </div>
-
-          {/* Social Links */}
-          <div className="social-section">
-            <h3>Follow Us</h3>
-            <div className="social-buttons">
-              <a href="#" className="social-btn fb"><FiFacebook /></a>
-              <a href="#" className="social-btn insta"><FiInstagram /></a>
-              <a href="#" className="social-btn twitter"><FiTwitter /></a>
-              <a href="#" className="social-btn whatsapp"><FiMessageCircle /></a>
+          <div className="ci-social">
+            <p className="ci-social-label">Follow Us</p>
+            <div className="ci-social-row">
+              <a href="#" className="ci-soc-btn ci-fb"><FiFacebook /></a>
+              <a href="#" className="ci-soc-btn ci-insta"><FiInstagram /></a>
+              <a href="#" className="ci-soc-btn ci-tw"><FiTwitter /></a>
+              <a href="#" className="ci-soc-btn ci-wa"><FiMessageCircle /></a>
             </div>
           </div>
         </div>
 
         {/* Contact Form */}
-        <div className="contact-form-section slide-in-right">
-          <h2>Send us a Message</h2>
-          
+        <div className="contact-form-section">
+          <span className="ci-eyebrow">Drop a Message</span>
+          <h2 className="ci-title">Send us a Message</h2>
+          <div className="ci-divider" />
+
           {submitted && (
             <div className="success-message scale-up">
               <FiCheckCircle className="icon-inline" />
@@ -111,95 +221,33 @@ export default function Contact() {
           )}
 
           <form onSubmit={handleSubmit} className="contact-form">
-            <div className="form-group">
-              <label htmlFor="name">Full Name *</label>
-              <input
-                type="text"
-                id="name"
-                name="customerName"
-                value={formData.customerName}
-                onChange={handleChange}
-                placeholder="Your full name"
-                required
-              />
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="name">Full Name *</label>
+                <input type="text" id="name" name="customerName" value={formData.customerName} onChange={handleChange} placeholder="Your full name" required />
+              </div>
+              <div className="form-group">
+                <label htmlFor="email">Email Address *</label>
+                <input type="email" id="email" name="customerEmail" value={formData.customerEmail} onChange={handleChange} placeholder="your@email.com" required />
+              </div>
             </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email Address *</label>
-              <input
-                type="email"
-                id="email"
-                name="customerEmail"
-                value={formData.customerEmail}
-                onChange={handleChange}
-                placeholder="your@email.com"
-                required
-              />
-            </div>
-
             <div className="form-group">
               <label htmlFor="phone">Phone Number *</label>
-              <input
-                type="tel"
-                id="phone"
-                name="customerPhone"
-                value={formData.customerPhone}
-                onChange={handleChange}
-                placeholder="+1 (555) 123-4567"
-                required
-              />
+              <input type="tel" id="phone" name="customerPhone" value={formData.customerPhone} onChange={handleChange} placeholder="+1 (555) 123-4567" required />
             </div>
-
             <div className="form-group">
               <label htmlFor="message">Message *</label>
-              <textarea
-                id="message"
-                name="orderNote"
-                value={formData.orderNote}
-                onChange={handleChange}
-                placeholder="Tell us more about your inquiry..."
-                rows="6"
-                required
-              ></textarea>
+              <textarea id="message" name="orderNote" value={formData.orderNote} onChange={handleChange} placeholder="Tell us more about your inquiry..." rows="5" required></textarea>
             </div>
-
             <button type="submit" className="submit-btn" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Message 💌'}
+              {loading ? 'Sending...' : 'Send Message'}
             </button>
           </form>
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <section className="faq-section">
-        <h2>Frequently Asked Questions</h2>
-        <div className="faq-grid">
-          <div className="faq-item scale-up">
-            <h4>How do I place an order?</h4>
-            <p>You can browse our products on the website and place orders through WhatsApp or Instagram DM. We also accept contact inquiries for custom orders.</p>
-          </div>
-          <div className="faq-item scale-up">
-            <h4>What are the shipping charges?</h4>
-            <p>Shipping is free for orders above a certain amount. For smaller orders, nominal shipping charges apply based on your location.</p>
-          </div>
-          <div className="faq-item scale-up">
-            <h4>How long does delivery take?</h4>
-            <p>Deliveries typically take 3-5 business days after order confirmation. We'll keep you updated on the status.</p>
-          </div>
-          <div className="faq-item scale-up">
-            <h4>Can I return or exchange products?</h4>
-            <p>Yes! We offer returns and exchanges within 7 days of delivery. Products must be in original condition with packaging.</p>
-          </div>
-          <div className="faq-item scale-up">
-            <h4>Do you offer bulk orders?</h4>
-            <p>Absolutely! For bulk orders and corporate gifting, please contact us directly for special pricing.</p>
-          </div>
-          <div className="faq-item scale-up">
-            <h4>Are your products eco-friendly?</h4>
-            <p>We're committed to sustainability. Many of our products feature eco-friendly packaging and sustainable sourcing.</p>
-          </div>
-        </div>
-      </section>
+      {/* FAQ + Testimonials */}
+      <FaqTestimonialSection />
     </div>
   );
 }

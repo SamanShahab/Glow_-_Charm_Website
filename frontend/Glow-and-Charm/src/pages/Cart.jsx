@@ -53,8 +53,8 @@ export default function Cart() {
                   />
                   <button onClick={() => updateQuantity(item._id, item.quantity + 1)}>+</button>
                 </div>
-                <div className="price-cell">₹{item.price.toFixed(2)}</div>
-                <div className="total-cell">₹{(item.price * item.quantity).toFixed(2)}</div>
+                <div className="price-cell">Rs. {item.price.toFixed(2)}</div>
+                <div className="total-cell">Rs. {(item.price * item.quantity).toFixed(2)}</div>
                 <button className="remove-item" onClick={() => removeFromCart(item._id)}>
                   Remove
                 </button>
@@ -71,19 +71,19 @@ export default function Cart() {
               </div>
               <div className="summary-row">
                 <span>Subtotal</span>
-                <span>₹{cartTotal.toFixed(2)}</span>
+                <span>Rs. {cartTotal.toFixed(2)}</span>
               </div>
               <div className="summary-row">
                 <span>Shipping</span>
-                <span>{shipping === 0 ? 'Free' : `₹${shipping.toFixed(2)}`}</span>
+                <span>{shipping === 0 ? 'Free' : `Rs. ${shipping.toFixed(2)}`}</span>
               </div>
               <div className="summary-row">
                 <span>Tax (5%)</span>
-                <span>₹{taxes.toFixed(2)}</span>
+                <span>Rs. {taxes.toFixed(2)}</span>
               </div>
               <div className="summary-row total">
                 <span>Total</span>
-                <span>₹{orderTotal.toFixed(2)}</span>
+                <span>Rs. {orderTotal.toFixed(2)}</span>
               </div>
               <button className="checkout-btn" onClick={() => navigate('/checkout')}>
                 Proceed to Checkout

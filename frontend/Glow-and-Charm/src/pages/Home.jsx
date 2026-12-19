@@ -1,11 +1,153 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { FiHeart, FiTruck, FiCheckCircle, FiHeadphones, FiDroplet, FiScissors, FiGift } from 'react-icons/fi';
+import { FiTruck, FiHeadphones } from 'react-icons/fi';
+import { GiLipstick, GiSparkles } from 'react-icons/gi';
+import { MdDiamond, MdAutoAwesome } from 'react-icons/md';
+import { FaLeaf, FaArrowRight } from 'react-icons/fa';
 import './Home.css';
+import img2 from '../assets/img2.jpg';
+import img4 from '../assets/img4.jpg';
+import img6 from '../assets/img6.jpg';
+import img8 from '../assets/img8.jpg';
 import HeroSlider from '../components/HeroSlider';
 import ProductCard from '../components/ProductCard';
 import { productAPI } from '../utils/api';
+
+const promiseItems = [
+  { icon: <MdDiamond />,     title: 'Premium Quality',  desc: 'Sourced from trusted suppliers with strict quality standards.' },
+  { icon: <FiTruck />,       title: 'Fast Delivery',    desc: 'Quick & reliable shipping straight to your doorstep.' },
+  { icon: <MdAutoAwesome />, title: 'Aesthetic Design', desc: 'Cute, mini, and beautifully crafted for your lifestyle.' },
+  { icon: <FiHeadphones />,  title: '24/7 Support',     desc: 'Always here for you via WhatsApp & Instagram DM.' },
+  { icon: <FaLeaf />,        title: 'Eco-Conscious',    desc: 'Sustainable practices and eco-friendly packaging.' },
+  { icon: <GiLipstick />,    title: 'Exclusive Picks',  desc: "Limited edition collections you won't find anywhere else." },
+];
+
+function BrandPromiseSection() {
+  const cardsRef = useRef([]);
+
+  useEffect(() => {
+    const observers = [];
+    cardsRef.current.forEach((card, i) => {
+      if (!card) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => card.classList.add('bp-card-visible'), i * 120);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      obs.observe(card);
+      observers.push(obs);
+    });
+    return () => observers.forEach(o => o.disconnect());
+  }, []);
+
+  return (
+    <section className="bp-section">
+      <div className="bp-bg-blob bp-blob-1" />
+      <div className="bp-bg-blob bp-blob-2" />
+      <div className="bp-header">
+        <span className="bp-eyebrow">Our Promise to You</span>
+        <h2 className="bp-title">The Glow &amp; Charm Difference</h2>
+        <div className="bp-title-bar" />
+      </div>
+      <div className="bp-grid">
+        {promiseItems.map((item, i) => (
+          <div key={item.title} className="bp-card" ref={el => cardsRef.current[i] = el}>
+            <div className="bp-icon-wrap">
+              <span className="bp-icon">{item.icon}</span>
+              <span className="bp-icon-glow" />
+            </div>
+            <h3 className="bp-card-title">{item.title}</h3>
+            <p className="bp-card-desc">{item.desc}</p>
+            <div className="bp-card-line" />
+          </div>
+        ))}
+      </div>
+      <div className="bp-marquee-wrap">
+        <div className="bp-marquee">
+          {[...Array(3)].map((_, ri) => (
+            <span key={ri} className="bp-marquee-inner">
+              <GiSparkles /> Premium Beauty &nbsp;&nbsp;·&nbsp;&nbsp;
+              <GiLipstick /> Aesthetic Picks &nbsp;&nbsp;·&nbsp;&nbsp;
+              <MdDiamond /> Top Quality &nbsp;&nbsp;·&nbsp;&nbsp;
+              <FaLeaf /> Eco Friendly &nbsp;&nbsp;·&nbsp;&nbsp;
+              <FiTruck /> Fast Delivery &nbsp;&nbsp;·&nbsp;&nbsp;
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const categories = [
+  { label: 'Lipgloss',        slug: 'lipgloss',    img: img2, tag: 'Glossy Vibes' },
+  { label: 'Makeup',          slug: 'makeup',      img: img4, tag: 'Get Glam' },
+  { label: 'Tint & Mini Items', slug: 'tints',     img: img6, tag: 'Mini Essentials' },
+  { label: 'Fragrances',      slug: 'fragrances',  img: img8, tag: 'Smell Divine' },
+];
+
+function ExploreCollections() {
+  const cardsRef = useRef([]);
+
+  useEffect(() => {
+    const observers = [];
+    cardsRef.current.forEach((card, i) => {
+      if (!card) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => card.classList.add('ec-card-visible'), i * 150);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.12 }
+      );
+      obs.observe(card);
+      observers.push(obs);
+    });
+    return () => observers.forEach(o => o.disconnect());
+  }, []);
+
+  return (
+    <section className="ec-section">
+      <div className="ec-blob ec-blob-1" />
+      <div className="ec-blob ec-blob-2" />
+
+      <div className="ec-header">
+        <span className="ec-eyebrow">Curated For You</span>
+        <h2 className="ec-title">Explore Collections</h2>
+        <div className="ec-title-bar" />
+        <p className="ec-subtitle">Discover our handpicked beauty categories — each one crafted with love.</p>
+      </div>
+
+      <div className="ec-grid">
+        {categories.map((cat, i) => (
+          <Link
+            to={`/products?category=${cat.slug}`}
+            key={cat.slug}
+            className="ec-card"
+            ref={el => cardsRef.current[i] = el}
+          >
+            <div className="ec-img-wrap">
+              <img src={cat.img} alt={cat.label} className="ec-img" />
+              <div className="ec-overlay" />
+            </div>
+            <div className="ec-card-body">
+              <span className="ec-tag">{cat.tag}</span>
+              <h3 className="ec-label">{cat.label}</h3>
+              <span className="ec-arrow"><FaArrowRight /></span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   const [featuredProducts, setFeaturedProducts] = useState([]);
@@ -27,35 +169,8 @@ export default function Home() {
 
   return (
     <div className="home">
-      {/* Hero Slider */}
       <HeroSlider />
-
-      {/* Features Section */}
-      <section className="features-section">
-        <h2 className="section-title">Why Choose Us?</h2>
-        <div className="features-grid">
-          <div className="feature-card slide-in-left">
-            <FiHeart className="feature-icon" />
-            <h3>Aesthetic Design</h3>
-            <p>Cute, mini, and beautifully designed products that match your style.</p>
-          </div>
-          <div className="feature-card slide-in-right">
-            <FiTruck className="feature-icon" />
-            <h3>Fast Delivery</h3>
-            <p>Quick and reliable shipping to your doorstep with care.</p>
-          </div>
-          <div className="feature-card slide-in-left">
-            <FiCheckCircle className="feature-icon" />
-            <h3>Quality Products</h3>
-            <p>Premium beauty essentials sourced from trusted brands.</p>
-          </div>
-          <div className="feature-card slide-in-right">
-            <FiHeadphones className="feature-icon" />
-            <h3>Customer Support</h3>
-            <p>24/7 support via WhatsApp and Instagram DM for all your queries.</p>
-          </div>
-        </div>
-      </section>
+      <BrandPromiseSection />
 
       {/* Featured Products Section */}
       <section className="featured-section">
@@ -65,8 +180,8 @@ export default function Home() {
         ) : featuredProducts.length > 0 ? (
           <div className="products-grid">
             {featuredProducts.map(product => (
-              <ProductCard 
-                key={product._id} 
+              <ProductCard
+                key={product._id}
                 product={product}
                 onAddToCart={(product) => toast.success(`Added ${product.name} to cart!`)}
               />
@@ -80,28 +195,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Categories Section */}
-      <section className="categories-section">
-        <h2 className="section-title">Shop by Category</h2>
-        <div className="categories-grid">
-          <Link to="/products?category=skincare" className="category-card">
-            <FiDroplet className="cat-icon" />
-            <p>Skincare</p>
-          </Link>
-          <Link to="/products?category=makeup" className="category-card">
-            <FiHeart className="cat-icon" />
-            <p>Makeup</p>
-          </Link>
-          <Link to="/products?category=haircare" className="category-card">
-            <FiScissors className="cat-icon" />
-            <p>Haircare</p>
-          </Link>
-          <Link to="/products?category=fragrances" className="category-card">
-            <FiGift className="cat-icon" />
-            <p>Fragrances</p>
-          </Link>
-        </div>
-      </section>
+      {/* Explore Collections */}
+      <ExploreCollections />
 
       {/* CTA Section */}
       <section className="cta-section scale-up">

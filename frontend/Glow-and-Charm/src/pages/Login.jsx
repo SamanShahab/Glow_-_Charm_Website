@@ -1,15 +1,14 @@
 import { useContext, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 import './Auth.css';
 import { AuthContext } from '../context/AuthContext';
 import { authAPI } from '../utils/api';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 
 export default function Login() {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
+  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const { login } = useContext(AuthContext);
@@ -29,7 +28,6 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setError('');
-
     try {
       const response = await authAPI.login(formData);
       if (response.data.success) {
@@ -57,26 +55,24 @@ export default function Login() {
           <form onSubmit={handleSubmit} className="auth-form">
             <label>
               Email Address
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="your@email.com"
-                required
-              />
+              <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" required />
             </label>
 
             <label>
               Password
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Enter your password"
-                required
-              />
+              <div className="password-wrap">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Enter your password"
+                  required
+                />
+                <button type="button" className="pw-toggle" onClick={() => setShowPassword(p => !p)} tabIndex={-1}>
+                  {showPassword ? <FiEyeOff /> : <FiEye />}
+                </button>
+              </div>
             </label>
 
             <button type="submit" className="auth-submit-btn" disabled={loading}>
@@ -85,9 +81,7 @@ export default function Login() {
           </form>
 
           <div className="google-signin-container">
-            <div className="google-divider">
-              <span>Or continue with</span>
-            </div>
+            <div className="google-divider"><span>Or continue with</span></div>
             <GoogleSignInButton onSuccess={handleLoggedIn} onError={(msg) => setError(msg)} />
           </div>
 

@@ -72,7 +72,7 @@ export default function OrderConfirmation() {
           {order.products.map((item) => (
             <div key={item.productId} className="order-item">
               <span>{item.productName} × {item.quantity}</span>
-              <strong>₹{(item.price * item.quantity).toFixed(2)}</strong>
+              <strong>Rs. {(item.price * item.quantity).toFixed(2)}</strong>
             </div>
           ))}
         </div>
@@ -80,7 +80,7 @@ export default function OrderConfirmation() {
         <div className="order-summary">
           <div>
             <span>Total Paid</span>
-            <strong>₹{order.totalAmount.toFixed(2)}</strong>
+            <strong>Rs. {order.totalAmount.toFixed(2)}</strong>
           </div>
           <div>
             <span>Shipping Method</span>

@@ -16,9 +16,9 @@ export default function Products() {
 
   const categories = [
     { value: 'all', label: 'All Products', icon: <FiGrid className="category-icon" /> },
-    { value: 'skincare', label: 'Skincare', icon: <FiDroplet className="category-icon" /> },
+    { value: 'lipgloss', label: 'Lipgloss', icon: <FiDroplet className="category-icon" /> },
     { value: 'makeup', label: 'Makeup', icon: <FiHeart className="category-icon" /> },
-    { value: 'haircare', label: 'Haircare', icon: <FiScissors className="category-icon" /> },
+    { value: 'tints', label: 'Tints & Mini Items', icon: <FiScissors className="category-icon" /> },
     { value: 'fragrances', label: 'Fragrances', icon: <FiGift className="category-icon" /> },
   ];
 

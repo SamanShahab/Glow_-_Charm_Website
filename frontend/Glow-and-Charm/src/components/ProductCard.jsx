@@ -1,6 +1,14 @@
 import './ProductCard.css';
 import { FiStar, FiShoppingBag } from 'react-icons/fi';
 
+const categoryLabels = {
+  lipgloss: 'Lipgloss',
+  makeup: 'Makeup',
+  tints: 'Tint & Mini Items',
+  fragrances: 'Fragrances',
+  other: 'Other',
+};
+
 export default function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card scale-up">
@@ -20,13 +28,13 @@ export default function ProductCard({ product, onAddToCart }) {
         <p className="description">{product.description.substring(0, 60)}...</p>
         
         <div className="product-details">
-          <span className="category">{product.category}</span>
+          <span className="category">{categoryLabels[product.category] || product.category}</span>
           <span className="rating">⭐ {product.rating}/5</span>
         </div>
 
         <div className="product-footer">
           <div className="price">
-            <span className="currency">₹</span>
+            <span className="currency">Rs.</span>
             <span className="amount">{product.price}</span>
           </div>
           <button 

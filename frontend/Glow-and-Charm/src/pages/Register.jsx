@@ -1,17 +1,15 @@
 import { useContext, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { FiEye, FiEyeOff } from 'react-icons/fi';
 import './Auth.css';
 import { AuthContext } from '../context/AuthContext';
 import { authAPI } from '../utils/api';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 
 export default function Register() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -33,13 +31,11 @@ export default function Register() {
     setLoading(true);
     setError('');
     setSuccess('');
-
     if (formData.password !== formData.confirmPassword) {
       setError('Passwords do not match');
       setLoading(false);
       return;
     }
-
     try {
       const response = await authAPI.register({
         name: formData.name,
@@ -47,7 +43,6 @@ export default function Register() {
         password: formData.password,
         confirmPassword: formData.confirmPassword,
       });
-
       if (response.data.success) {
         setSuccess('Account created successfully! Redirecting to dashboard...');
         login(response.data.data);
@@ -75,50 +70,46 @@ export default function Register() {
           <form onSubmit={handleSubmit} className="auth-form">
             <label>
               Full Name
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Your full name"
-                required
-              />
+              <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Your full name" required />
             </label>
 
             <label>
               Email Address
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="your@email.com"
-                required
-              />
+              <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="your@email.com" required />
             </label>
 
             <label>
               Password
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Enter a password (min 6 chars)"
-                required
-              />
+              <div className="password-wrap">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Enter a password (min 6 chars)"
+                  required
+                />
+                <button type="button" className="pw-toggle" onClick={() => setShowPassword(p => !p)} tabIndex={-1}>
+                  {showPassword ? <FiEyeOff /> : <FiEye />}
+                </button>
+              </div>
             </label>
 
             <label>
               Confirm Password
-              <input
-                type="password"
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                placeholder="Confirm your password"
-                required
-              />
+              <div className="password-wrap">
+                <input
+                  type={showConfirm ? 'text' : 'password'}
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  placeholder="Confirm your password"
+                  required
+                />
+                <button type="button" className="pw-toggle" onClick={() => setShowConfirm(p => !p)} tabIndex={-1}>
+                  {showConfirm ? <FiEyeOff /> : <FiEye />}
+                </button>
+              </div>
             </label>
 
             <button type="submit" className="auth-submit-btn" disabled={loading}>
@@ -127,9 +118,7 @@ export default function Register() {
           </form>
 
           <div className="google-signin-container">
-            <div className="google-divider">
-              <span>Or sign up with</span>
-            </div>
+            <div className="google-divider"><span>Or sign up with</span></div>
             <GoogleSignInButton onSuccess={handleLoggedIn} onError={(msg) => setError(msg)} />
           </div>
 

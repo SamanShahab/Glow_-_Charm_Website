@@ -86,9 +86,31 @@ export default function UserPanel() {
 
   return (
     <div className="user-panel">
-      <div className="user-header fade-in-down">
-        <h1>👤 My Account</h1>
-        <p>Manage your products and orders</p>
+      <div className="user-header">
+        <div className="user-header-bg" />
+        <div className="user-header-content">
+          <div className="user-header-left">
+            <span className="user-header-eyebrow">Glow &amp; Charm by MAHIS</span>
+            <h1 className="user-header-title">My Account</h1>
+            <p className="user-header-sub">Browse products, manage your cart and track your orders</p>
+          </div>
+          <div className="user-header-stats">
+            <div className="user-hs-item">
+              <span className="user-hs-num">{products.length}</span>
+              <span className="user-hs-label">Products</span>
+            </div>
+            <div className="user-hs-divider" />
+            <div className="user-hs-item">
+              <span className="user-hs-num">{cart.length}</span>
+              <span className="user-hs-label">In Cart</span>
+            </div>
+            <div className="user-hs-divider" />
+            <div className="user-hs-item">
+              <span className="user-hs-num">{orders.length}</span>
+              <span className="user-hs-label">Orders</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="user-container">
@@ -113,7 +135,7 @@ export default function UserPanel() {
             📦 My Orders ({orders.length})
           </button>
         </div>
-
+      
         {/* Products Tab */}
         {activeTab === 'products' && (
           <div className="tab-content scale-up">
@@ -155,7 +177,7 @@ export default function UserPanel() {
                         <div className="item-details">
                           <h4>{item.name}</h4>
                           <p className="category">{item.category}</p>
-                          <p className="price">₹{item.price}</p>
+                          <p className="price">Rs. {item.price}</p>
                         </div>
                         <div className="item-quantity">
                           <button
@@ -176,7 +198,7 @@ export default function UserPanel() {
                           </button>
                         </div>
                         <div className="item-total">
-                          ₹{(item.price * item.quantity).toFixed(2)}
+                          Rs. {(item.price * item.quantity).toFixed(2)}
                         </div>
                         <button
                           className="remove-btn"
@@ -191,20 +213,20 @@ export default function UserPanel() {
                   <div className="cart-summary">
                     <h3>Order Summary</h3>
                     <div className="summary-row">
-                      <span>Subtotal:</span>
-                      <span>₹{cartTotal.toFixed(2)}</span>
+                      <span>Subtotal</span>
+                      <span>Rs. {cartTotal.toFixed(2)}</span>
                     </div>
                     <div className="summary-row">
-                      <span>Shipping:</span>
-                      <span>₹{cartTotal > 500 ? '0' : '50'}</span>
+                      <span>Shipping</span>
+                      <span>Rs. {cartTotal > 500 ? '0.00' : '50.00'}</span>
                     </div>
                     <div className="summary-row">
-                      <span>Tax (5%):</span>
-                      <span>₹{(cartTotal * 0.05).toFixed(2)}</span>
+                      <span>Tax (5%)</span>
+                      <span>Rs. {(cartTotal * 0.05).toFixed(2)}</span>
                     </div>
                     <div className="summary-row total">
-                      <span>Total:</span>
-                      <span>₹{(cartTotal + (cartTotal > 500 ? 0 : 50) + (cartTotal * 0.05)).toFixed(2)}</span>
+                      <span>Total</span>
+                      <span>Rs. {(cartTotal + (cartTotal > 500 ? 0 : 50) + (cartTotal * 0.05)).toFixed(2)}</span>
                     </div>
                     <button className="checkout-btn">Proceed to Order</button>
                   </div>
@@ -237,7 +259,7 @@ export default function UserPanel() {
                       </div>
                       <div className="order-details">
                         <p><strong>Date:</strong> {new Date(order.createdAt).toLocaleDateString()}</p>
-                        <p><strong>Total:</strong> ₹{order.totalAmount}</p>
+                        <p><strong>Total:</strong> Rs. {order.totalAmount}</p>
                         <p><strong>Email:</strong> {order.customerEmail}</p>
                         <p><strong>Phone:</strong> {order.customerPhone}</p>
                       </div>

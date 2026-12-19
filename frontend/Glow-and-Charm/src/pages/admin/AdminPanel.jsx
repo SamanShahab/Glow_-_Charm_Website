@@ -11,7 +11,7 @@ export default function AdminPanel() {
     name: '',
     description: '',
     price: '',
-    category: 'skincare',
+    category: 'lipgloss',
     stock: '',
     image: '',
     featured: false,
@@ -80,7 +80,7 @@ export default function AdminPanel() {
         name: '',
         description: '',
         price: '',
-        category: 'skincare',
+        category: 'lipgloss',
         stock: '',
         image: '',
         featured: false,
@@ -128,9 +128,31 @@ export default function AdminPanel() {
 
   return (
     <div className="admin-panel">
-      <div className="admin-header fade-in-down">
-        <h1>🛡️ Admin Dashboard</h1>
-        <p>Manage products and orders</p>
+      <div className="admin-header">
+        <div className="admin-header-bg" />
+        <div className="admin-header-content">
+          <div className="admin-header-left">
+            <span className="admin-header-eyebrow">Glow &amp; Charm by MAHIS</span>
+            <h1 className="admin-header-title">Admin Dashboard</h1>
+            <p className="admin-header-sub">Manage your products, orders and store settings</p>
+          </div>
+          <div className="admin-header-stats">
+            <div className="admin-hs-item">
+              <span className="admin-hs-num">{products.length}</span>
+              <span className="admin-hs-label">Products</span>
+            </div>
+            <div className="admin-hs-divider" />
+            <div className="admin-hs-item">
+              <span className="admin-hs-num">{orders.length}</span>
+              <span className="admin-hs-label">Orders</span>
+            </div>
+            <div className="admin-hs-divider" />
+            <div className="admin-hs-item">
+              <span className="admin-hs-num">{orders.filter(o => o.status === 'pending').length}</span>
+              <span className="admin-hs-label">Pending</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="admin-container">
@@ -174,9 +196,9 @@ export default function AdminPanel() {
                       value={formData.category}
                       onChange={handleInputChange}
                     >
-                      <option value="skincare">Skincare</option>
+                      <option value="lipgloss">Lipgloss</option>
                       <option value="makeup">Makeup</option>
-                      <option value="haircare">Haircare</option>
+                      <option value="tints">Tints & Mini Items</option>
                       <option value="fragrances">Fragrances</option>
                       <option value="other">Other</option>
                     </select>
@@ -185,7 +207,7 @@ export default function AdminPanel() {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Price (₹) *</label>
+                    <label>Price (Rs) *</label>
                     <input
                       type="number"
                       name="price"
@@ -276,7 +298,7 @@ export default function AdminPanel() {
                         name: '',
                         description: '',
                         price: '',
-                        category: 'skincare',
+                        category: 'lipgloss',
                         stock: '',
                         image: '',
                         featured: false,
@@ -314,7 +336,7 @@ export default function AdminPanel() {
                           <td>
                             <span className="category-badge">{product.category}</span>
                           </td>
-                          <td>₹{product.price}</td>
+                          <td>Rs. {product.price}</td>
                           <td>{product.stock}</td>
                           <td>{product.available ? '✅' : '❌'}</td>
                           <td>{product.featured ? '⭐' : '✗'}</td>
@@ -369,7 +391,7 @@ export default function AdminPanel() {
                           <td>{order.customerName}</td>
                           <td>{order.customerEmail}</td>
                           <td>{order.customerPhone}</td>
-                          <td>₹{order.totalAmount}</td>
+                          <td>Rs. {order.totalAmount}</td>
                           <td>
                             <select
                               value={order.status}

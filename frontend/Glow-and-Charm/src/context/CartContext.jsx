@@ -4,19 +4,17 @@ export const CartContext = createContext();
 
 const STORAGE_KEY = 'glow-charm-cart';
 
-export function CartProvider({ children }) {
-  const [cart, setCart] = useState([]);
+function loadCart() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+}
 
-  useEffect(() => {
-    const savedCart = localStorage.getItem(STORAGE_KEY);
-    if (savedCart) {
-      try {
-        setCart(JSON.parse(savedCart));
-      } catch (error) {
-        console.error('Unable to parse saved cart:', error);
-      }
-    }
-  }, []);
+export function CartProvider({ children }) {
+  const [cart, setCart] = useState(loadCart);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
@@ -26,14 +24,12 @@ export function CartProvider({ children }) {
     setCart((prevCart) => {
       const existingItem = prevCart.find((item) => item._id === product._id);
       if (existingItem) {
-        const updatedCart = prevCart.map((item) =>
+        return prevCart.map((item) =>
           item._id === product._id
             ? { ...item, quantity: Math.min(item.quantity + 1, product.stock || item.quantity + 1) }
             : item
         );
-        return updatedCart;
       }
-
       return [...prevCart, { ...product, quantity: 1 }];
     });
   };
@@ -47,7 +43,6 @@ export function CartProvider({ children }) {
       removeFromCart(productId);
       return;
     }
-
     setCart((prevCart) =>
       prevCart.map((item) =>
         item._id === productId
@@ -57,7 +52,10 @@ export function CartProvider({ children }) {
     );
   };
 
-  const clearCart = () => setCart([]);
+  const clearCart = () => {
+    setCart([]);
+    localStorage.removeItem(STORAGE_KEY);
+  };
 
   const cartTotal = useMemo(
     () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
