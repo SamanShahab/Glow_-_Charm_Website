@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { authAPI } from '../utils/api';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ||
-  '604841692384-66t52isklnnl1n7fvfbich51eq0uqcef.apps.googleusercontent.com';
+  '637725742084-mc13jbs2pjomdod69ahkdlcte0b1ikm1.apps.googleusercontent.com';
 
 export default function GoogleSignInButton({ onSuccess, onError, label = 'continue_with' }) {
   const buttonRef = useRef(null);
